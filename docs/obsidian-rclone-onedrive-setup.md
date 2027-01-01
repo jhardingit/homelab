@@ -1,14 +1,14 @@
 # Self-Hosted Obsidian with OneDrive Backend (`rclone` + `systemd`)
 
 * **Date:** 2027-01-01
-* **Category:** Containerization / Cloud Storage Integration / Linux Administration / Security Hardening
+* **Category:** Containerization - Cloud Storage Integration - Linux Administration - Security Hardening
 * **Tools Used:** Docker Compose, `linuxserver/obsidian` (ARM64), `rclone`, FUSE3, `systemd`, Tailscale, UFW
 * **Status:** Completed
 
 ## Associated Files (Recommended Repo Layout)
-* **Docker Compose:** [`compose.yml`](../projects/obsidian/compose.yml) — Deploys Obsidian with Tailscale-only port binding and `:rslave` bind-mount propagation.
-* **Rclone Mount Unit:** [`rclone-onedrive.service`](../projects/obsidian/rclone-onedrive.service) — Mounts the remote OneDrive vault folder on boot with VFS write caching and disk-space caps.
-* **Obsidian Boot Unit:** [`obsidian-compose.service`](../projects/obsidian/obsidian-compose.service) — Ensures Docker Compose starts Obsidian only after `rclone-onedrive.service` completes mounting.
+* **Docker Compose:** [`compose.yml`](../projects/obsidian/compose.yml) Deploys Obsidian with Tailscale-only port binding and `:rslave` bind-mount propagation.
+* **Rclone Mount Unit:** [`rclone-onedrive.service`](../projects/obsidian/rclone-onedrive.service) Mounts the remote OneDrive vault folder on boot with VFS write caching and disk-space caps.
+* **Obsidian Boot Unit:** [`obsidian-compose.service`](../projects/obsidian/obsidian-compose.service) Ensures Docker Compose starts Obsidian only after `rclone-onedrive.service` completes mounting.
 
 ## Objective
 Deploy a browser-accessible, **$0** self-hosted **Obsidian** instance on a **Raspberry Pi 5 (8GB, Ubuntu Desktop ARM64)** while keeping Markdown vaults stored on **Microsoft OneDrive** (preserving storage space on the Pi and avoiding manual vault migrations). All access is restricted strictly to a private **Tailscale** mesh VPN with zero public internet exposure.
@@ -37,7 +37,7 @@ After=network-online.target
 [Service]
 Type=notify
 User=<PI_USERNAME>
-Group=<PI_USERNAME>
+Group=<GROUP>
 ExecStart=/usr/bin/rclone mount \
   --config=/home/<PI_USERNAME>/.config/rclone/rclone.conf \
   --vfs-cache-mode writes \
