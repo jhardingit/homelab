@@ -5,7 +5,7 @@
 * **Status:** Completed
 
 ## Objective
-Because live packet-level Network Flow Logs require a paid Tailscale tier, I built a **$0 host-level alerting mechanism** on my Windows 11 Pro desktop to send real-time push notifications whenever an RDP session connects or reconnects over Tailscale. I created this before discovering RustDesk. I want to set something similar up for that, now that I am using that in place of RDP.
+Because live packet-level Network Flow Logs require a paid Tailscale tier, I built a **$0 host-level alerting mechanism** on my Windows 11 Pro desktop to send real-time push notifications whenever an RDP session connects or reconnects over Tailscale. I created this before discovering RustDesk. I want to set something similar up for that, now that I am using it in place of RDP.
 
 ## How It Works
 1. **Event Source:** Monitors the Windows Event Log `Microsoft-Windows-TerminalServices-LocalSessionManager/Operational` for:
