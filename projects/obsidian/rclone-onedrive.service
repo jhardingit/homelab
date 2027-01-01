@@ -6,7 +6,7 @@ After=network-online.target
 [Service]
 Type=notify
 User=<PI_USERNAME>
-Group=<PI_USERNAME>
+Group=<GROUP>
 ExecStart=/usr/bin/rclone mount \
   --config=/home/<PI_USERNAME>/.config/rclone/rclone.conf \
   --vfs-cache-mode writes \
@@ -14,6 +14,10 @@ ExecStart=/usr/bin/rclone mount \
   --vfs-cache-max-age 24h \
   --allow-other \
   --dir-cache-time 5m \
-  onedrive:<REMOTE_VAUT>
+  onedrive:<REMOTE_VAULT_PATH> /home/<PI_USERNAME>/onedrive-vaults
+ExecStop=/bin/fusermount3 -uz /home/<PI_USERNAME>/onedrive-vaults
+Restart=on-failure
+RestartSec=10
+
 [Install]
 WantedBy=multi-user.target
