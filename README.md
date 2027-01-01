@@ -1,2 +1,6 @@
 ## homelab
 # Documenting My Homelab Journey
+
+Welcome to Jake's Homelab Journey!! My name is Jake and I will be using this Repo and its associated Project to track my progress with my homelab. I am 30 years old and have been working in IT for the last few years. I started my IT journey pursuing a Certification for Cybersecurity from the University of Michigan. When I completed that, I got a job working as an Integrator where I got to learn some robot and PLC programming. Not too long into that I decided to go back to what I was more comfortable with in IT. After supporting a manufacturing plant for the last few years, I have decided to return to school in pursuit of a bachelor's degree. In my current role I still get to work alongside our Controls department and regularly look through ladder logic, work with HMIs, and help create dashboards and SCADA systems, which I really enjoy.
+
+After a few years in the industry, and my return to school where I will be studying Cybersecurity, I thought what better time than now to dive into homelabbing. Creating, monitoring, and maintaining a homelab will give me a great opportunity to dig into many more specific IT roles that I do not necessarily do on a day-to-day basis at work.
