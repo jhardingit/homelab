@@ -1,2 +1,2 @@
-# homelab
-Documenting My Homelab Journey
+## homelab
+#Documenting My Homelab Journey
