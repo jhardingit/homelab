@@ -1,0 +1,15 @@
+[Unit]
+Description=RustDesk Docker Log Discord Alert
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=<PI_USERNAME>
+SupplementaryGroups=docker
+ExecStart=/home/<PI_USERNAME>/scripts/rustdesk-alert.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
