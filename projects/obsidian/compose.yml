@@ -1,0 +1,15 @@
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest
+    container_name: obsidian
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=<TIMEZONE>
+    volumes:
+      - ./config:/config
+      - /home/<PI_USERNAME>/onedrive-vaults:/vaults:rslave
+    ports:
+      - <PI_TAILSCALE_IP>:3001:3001
+    shm_size: "1gb"
+    restart: "no"
