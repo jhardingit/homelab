@@ -6,9 +6,9 @@
 * **Status:** Completed
 
 ## Associated Files
-* **Docker Compose:** [`compose.yml`](../projects/rustdesk-alerts/compose.yml)  Configures `hbbs` and `hbbr` with `ALWAYS_USE_RELAY=Y` and explicit Tailscale relay advertisement (`-r`).
-* **Alert Script:** [`rustdesk-alert.sh`](../projects/rustdesk-alerts/rustdesk-alert.sh) Watches live `hbbr` logs, filters strictly for `"got paired"`, `"relay request"`, and `"closed"`, and sends color-coded Discord embeds via Python JSON escaping.
-* **Systemd Service:** [`rustdesk-alert.service`](../projects/rustdesk-alerts/rustdesk-alert.service) Runs the watcher persistently on boot with `SupplementaryGroups=docker`.
+* **Docker Compose:** [`compose.yml`](../projects/rustdesk-discord-alerts/compose.yml)  Configures `hbbs` and `hbbr` with `ALWAYS_USE_RELAY=Y` and explicit Tailscale relay advertisement (`-r`).
+* **Alert Script:** [`rustdesk-alert.sh`](../projects/rustdesk-discord-alerts/rustdesk-alert.sh) Watches live `hbbr` logs, filters strictly for `"got paired"`, `"relay request"`, and `"closed"`, and sends color-coded Discord embeds via Python JSON escaping.
+* **Systemd Service:** [`rustdesk-alert.service`](../projects/rustdesk-discord-alerts/rustdesk-alert.service) Runs the watcher persistently on boot with `SupplementaryGroups=docker`.
 
 ## Objective
 Replace per-device Windows RDP Event Viewer alerting with a centralized, **$0** real-time monitoring solution for a self-hosted RustDesk stack. The goal is to receive clean, color-coded Discord notifications (🟡 Relay Requested, 🟢 Connected, 🔴 Disconnected) whenever any device in the private Tailscale mesh connects to or disconnects from another endpoint.
