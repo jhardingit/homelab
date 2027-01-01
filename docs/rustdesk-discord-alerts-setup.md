@@ -23,16 +23,16 @@ Replace per-device Windows RDP Event Viewer alerting with a centralized, **$0** 
 ### 1. Docker Socket Permission Denied in `systemd`
 Running the script as a non-root `systemd` service repeatedly sent `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` to Discord.
 * **Root Cause:** The non-interactive `systemd` service lacked Docker socket group access, and the word `connect` in Docker's error message matched the initial broad `grep` filter.
-* **Fix:** Added `SupplementaryGroups=docker` to [`rustdesk-alert.service`](../projects/rustdesk-alerts/rustdesk-alert.service) and tightened the `grep` pattern to match only RustDesk session events.
+* **Fix:** Added `SupplementaryGroups=docker` to [`rustdesk-alert.service`](../projects/rustdesk-discord-alerts/rustdesk-alert.service) and tightened the `grep` pattern to match only RustDesk session events.
 
 ### 2. Missing Alerts on Device-to-Device Connections
 Alerts fired when connecting to the Raspberry Pi, but stayed silent when connecting between other endpoints (e.g., laptop → desktop).
 * **Root Cause:** RustDesk attempts direct peer-to-peer (P2P) connections first. Because all devices share a fast Tailscale mesh, connections bypassed `hbbr` entirely.
-* **Fix:** Added `ALWAYS_USE_RELAY=Y` and `-r <PI_TAILSCALE_IP>:<RELAY_PORT>` to `hbbs` in [`compose.yml`](../projects/rustdesk-alerts/compose.yml), forcing all 9-digit ID connections through `hbbr` so one watcher catches every session.
+* **Fix:** Added `ALWAYS_USE_RELAY=Y` and `-r <PI_TAILSCALE_IP>:<RELAY_PORT>` to `hbbs` in [`compose.yml`](../projects/rustdesk-discord-alerts/compose.yml), forcing all 9-digit ID connections through `hbbr` so one watcher catches every session.
 
 ### 3. Noisy Logs & JSON Escaping
 Raw `hbbr` logs included excessive non-connection chatter and special characters (like quotes or backslashes) that could break raw `curl` JSON strings and cause Discord to silently drop alerts.
-* **Fix:** Narrowed filtering strictly to `"got paired"`, `"relay request"`, and `"closed"`, and used Python's `json.dumps` in [`rustdesk-alert.sh`](../projects/rustdesk-alerts/rustdesk-alert.sh) to safely escape and build color-coded Discord embeds.
+* **Fix:** Narrowed filtering strictly to `"got paired"`, `"relay request"`, and `"closed"`, and used Python's `json.dumps` in [`rustdesk-alert.sh`](../projects/rustdesk-discord-alerts/rustdesk-alert.sh) to safely escape and build color-coded Discord embeds.
 
 ## Individual Associated Files
 
