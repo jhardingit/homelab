@@ -14,6 +14,6 @@ ExecStart=/usr/bin/rclone mount \
   --vfs-cache-max-age 24h \
   --allow-other \
   --dir-cache-time 5m \
-  onedrive:<REMOTE_VAU`
+  onedrive:<REMOTE_VAUT>
 [Install]
 WantedBy=multi-user.target
