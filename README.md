@@ -1,6 +1,40 @@
-## homelab
-# Documenting My Homelab Journey
+# Jake's Homelab Journey
 
-Welcome to Jake's Homelab Journey!! My name is Jake and I will be using this Repo and its associated Project to track my progress with my homelab. I am 30 years old and have been working in IT for the last few years. I started my IT journey pursuing a Certification for Cybersecurity from the University of Michigan. When I completed that, I got a job working as an Integrator where I got to learn some robot and PLC programming. Not too long into that I decided to go back to what I was more comfortable with in IT. After supporting a manufacturing plant for the last few years, I have decided to return to school in pursuit of a bachelor's degree. In my current role I still get to work alongside our Controls department and regularly look through ladder logic, work with HMIs, and help create dashboards and SCADA systems, which I really enjoy.
+Welcome to my homelab documentation repository! I use this repo and its linked GitHub Project board to track ongoing infrastructure builds, troubleshoot write-ups, and security hardening as I expand my hands-on skills alongside my Cybersecurity degree.
 
-After a few years in the industry, and my return to school where I will be studying Cybersecurity, I thought what better time than now to dive into homelabbing. Creating, monitoring, and maintaining a homelab will give me a great opportunity to dig into many more specific IT roles that I do not necessarily do on a day-to-day basis at work.
+---
+
+## About Me
+
+I am an IT professional with several years of experience supporting manufacturing environments, currently returning to school to pursue a Bachelor's degree in Cybersecurity.
+
+* **Education:** Cybersecurity Certificate (University of Michigan) | *In Progress:* B.S. in Cybersecurity
+* **Background:** Started as a Robotics & PLC Integrator before transitioning into Plant IT Support.
+* **Current Focus (IT/OT):** Supporting both enterprise office IT (Active Directory administration, endpoint imaging/deployment, helpdesk) and Operational Technology (working alongside Controls engineers on ladder logic, HMIs, dashboards, and SCADA systems).
+
+Building and securing this homelab allows me to dive deeper into networking, containerization, monitoring, and defensive security beyond my day-to-day role.
+
+---
+
+## Current Architecture & Tech Stack
+
+All services are strictly private, **no ports are exposed to the public internet**. All devices communicate over an encrypted mesh VPN.
+
+* **Networking & Zero-Trust Access:** [Tailscale](https://tailscale.com/) (WireGuard mesh VPN connecting all lab nodes with Device Approval enabled)
+* **Remote Access:** Self-hosted [RustDesk](https://rustdesk.com/) ID/Relay server (`hbbs`/`hbbr`) deployed via Docker Compose with custom port hardening
+* **Containerization:** Native Docker Engine & Portainer on ARM64
+* **Hardware Inventory:**
+  * **Raspberry Pi 5 (8GB RAM):** Ubuntu Desktop (ARM64) - Docker host & local server node
+  * **Primary Workstation:** Windows 11 Pro desktop
+  * **Mobile Nodes:** 2x laptops for remote schoolwork and lab administration
+
+---
+
+## Roadmap & Future Goals
+
+- [x] Configure private Tailscale mesh VPN across all devices
+- [x] Deploy self-hosted RustDesk relay/ID server on Raspberry Pi 5 via Docker Compose
+- [x] Document firewall rules (UFW) and Direct IP port conflict resolution
+- [ ] Deploy reverse proxy (e.g., Nginx Proxy Manager or Caddy) with internal HTTPS
+- [ ] Stand up uptime and log monitoring (Uptime Kuma / Wazuh SIEM)
+- [ ] Acquire higher-compute hardware to deploy **Proxmox VE** for isolated VM/security testing labs
