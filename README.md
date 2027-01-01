@@ -10,7 +10,7 @@ I am an IT professional with several years of experience supporting manufacturin
 
 * **Education:** Cybersecurity Certificate (University of Michigan) | *In Progress:* B.S. in Cybersecurity (Southern New Hampshire University)
 * **Background:** Started as a Robotics & PLC Integrator before transitioning into Plant IT Support.
-* **Current Focus (IT/OT):** Supporting both enterprise office IT (Active Directory administration, endpoint imaging/deployment, helpdesk) and Operational Technology (working alongside Controls engineers on ladder logic, HMIs, dashboards, and SCADA systems).
+* **Current Focus (IT/OT):** Supporting both enterprise office IT (Active Directory administration, endpoint imaging/deployment, helpdesk) and Operational Technology (working alongside Controls engineers on HMIs, dashboards, and SCADA systems).
 
 Building and securing this homelab allows me to dive deeper into networking, containerization, monitoring, and defensive security beyond my day-to-day role.
 
