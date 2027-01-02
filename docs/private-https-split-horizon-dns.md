@@ -117,8 +117,8 @@ volumes:
 address=/<DOMAIN>/<PI_TAILSCALE_IP>
 ```
 
-### 4. `projects/private-https-+-split-horizon-dns/.env.example`
-*(Keep the real `.env` file out of version control and locked with `chmod 600`.)*
+### 4. `projects/private-https-+-split-horizon-dns/.env.example` * 
+*(file out of version control and locked with `chmod 600`.)*
 ```env
 CLOUDFLARE_API_TOKEN=<CLOUDFLARE_API_TOKEN>
 DOMAIN=<DOMAIN>
