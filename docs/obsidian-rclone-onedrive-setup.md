@@ -1,6 +1,5 @@
 # Self-Hosted Obsidian with OneDrive Backend (`rclone` + `systemd`)
 
-* **Date:** 2027-01-01
 * **Category:** Containerization - Cloud Storage Integration - Linux Administration - Security Hardening
 * **Tools Used:** Docker Compose, `linuxserver/obsidian` (ARM64), `rclone`, FUSE3, `systemd`, Tailscale, UFW
 * **Status:** Completed
