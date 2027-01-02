@@ -1,0 +1,27 @@
+services:
+  caddy:
+    image: caddybuilds/caddy-cloudflare:latest
+    container_name: caddy
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "<PI_TAILSCALE_IP>:80:80"
+      - "<PI_TAILSCALE_IP>:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  dnsmasq:
+    image: dockurr/dnsmasq:latest
+    container_name: dnsmasq
+    restart: unless-stopped
+    ports:
+      - "<PI_TAILSCALE_IP>:53:53/udp"
+      - "<PI_TAILSCALE_IP>:53:53/tcp"
+    volumes:
+      - ./dnsmasq.conf:/etc/dnsmasq.conf:ro
+
+volumes:
+  caddy_data:
+  caddy_config:
