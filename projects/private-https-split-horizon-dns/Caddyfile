@@ -1,0 +1,28 @@
+*.{$DOMAIN} {
+    tls {
+        dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+
+    @portainer host portainer.{$DOMAIN}
+    handle @portainer {
+        reverse_proxy https://<PI_TAILSCALE_IP>:<PORT> {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }
+
+    @obsidian host obsidian.{$DOMAIN}
+    handle @obsidian {
+        reverse_proxy https://<PI_TAILSCALE_IP>:<PORT> {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }
+
+    @ittools host ittools.{$DOMAIN}
+    handle @ittools {
+        reverse_proxy http://<PI_TAILSCALE_IP>:<PORT>
+    }
+}
