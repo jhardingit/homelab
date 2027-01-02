@@ -5,7 +5,7 @@
 * **Tools Used:** Docker Compose, `linuxserver/obsidian` (ARM64), `rclone`, FUSE3, `systemd`, Tailscale, UFW
 * **Status:** Completed
 
-## Associated Files (Recommended Repo Layout)
+## Associated Files
 * **Docker Compose:** [`compose.yml`](../projects/obsidian/compose.yml) Deploys Obsidian with Tailscale-only port binding and `:rslave` bind-mount propagation.
 * **Rclone Mount Unit:** [`rclone-onedrive.service`](../projects/obsidian/rclone-onedrive.service) Mounts the remote OneDrive vault folder on boot with VFS write caching and disk-space caps.
 * **Obsidian Boot Unit:** [`obsidian-compose.service`](../projects/obsidian/obsidian-compose.service) Ensures Docker Compose starts Obsidian only after `rclone-onedrive.service` completes mounting.
