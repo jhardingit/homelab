@@ -5,7 +5,7 @@
 * **Status:** Completed
 
 ## Objective
-Deploy a lightweight, always-on relational database on a Raspberry Pi 5 (8GB, Ubuntu Desktop ARM64) to store historical monitoring and connection logs from self-hosted services—strictly isolated behind Tailscale with full client-verified TLS (`verify-full`) and automated wildcard certificate syncing.
+Deploy a lightweight, always-on relational database on a Raspberry Pi 5 (8GB, Ubuntu Desktop ARM64) to store historical monitoring and connection logs from self-hosted services, strictly isolated behind Tailscale with full client-verified TLS (`verify-full`) and automated wildcard certificate syncing.
 
 ## Architecture & Environment
 * **Database Host:** Raspberry Pi 5 (8GB, Ubuntu Desktop ARM64) running native Docker Engine
