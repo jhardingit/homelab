@@ -1,6 +1,5 @@
 # Centralized RustDesk Connection Alerting via Discord Webhooks
 
-* **Date:** 2027-01-01
 * **Category:** Security Monitoring - Automation - Containerization
 * **Tools Used:** Docker Compose, RustDesk (`hbbs`/`hbbr`), Bash, Python 3, `systemd`, Discord Webhooks, Tailscale
 * **Status:** Completed
