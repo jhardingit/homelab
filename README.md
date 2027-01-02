@@ -8,7 +8,7 @@ Welcome to my homelab documentation repository! I use this repo and its linked G
 
 I am an IT professional with several years of experience supporting manufacturing environments, currently returning to school to pursue a Bachelor's degree in Cybersecurity.
 
-* **Education:** Cybersecurity Certificate (University of Michigan) | *In Progress:* B.S. in Cybersecurity
+* **Education:** Cybersecurity Certificate (University of Michigan) | *In Progress:* B.S. in Cybersecurity (Southern New Hampshire University)
 * **Background:** Started as a Robotics & PLC Integrator before transitioning into Plant IT Support.
 * **Current Focus (IT/OT):** Supporting both enterprise office IT (Active Directory administration, endpoint imaging/deployment, helpdesk) and Operational Technology (working alongside Controls engineers on HMIs, dashboards, and SCADA systems).
 
